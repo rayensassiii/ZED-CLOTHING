@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
+import { DEFAULT_STORE_SETTINGS } from './settings'
 
 function ensureSupabase() {
   if (!isSupabaseConfigured || !supabase) {
@@ -216,20 +217,7 @@ export async function fetchStoreSettings() {
   ensureSupabase()
   const { data, error } = await supabase.from('store_settings').select('*').eq('id', 1).maybeSingle()
   if (error) throw error
-  return data || {
-    id: 1,
-    store_name: 'ZED',
-    store_email: 'contact@zed.tn',
-    store_phone: '+216 00 000 000',
-    store_city: 'Tunis',
-    store_address: '',
-    instagram_url: '',
-    facebook_url: '',
-    tiktok_url: '',
-    delivery_fee_tunis: 7,
-    delivery_fee_other: 8,
-    free_delivery_threshold: null,
-  }
+  return data || { id: 1, ...DEFAULT_STORE_SETTINGS }
 }
 
 export async function saveStoreSettings(settings) {

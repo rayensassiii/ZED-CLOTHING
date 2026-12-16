@@ -1,6 +1,16 @@
 import { Mail, Phone, MapPin, Clock } from 'lucide-react'
+import { useStoreSettings } from '../context/storeSettings'
 
 export default function Contact() {
+  const { settings } = useStoreSettings()
+  const storeName = settings.store_name || 'ZED'
+  const storeEmail = settings.store_email || 'contact@zed.tn'
+  const storePhone = settings.store_phone || '+216 00 000 000'
+  const telHref = `tel:${storePhone.replace(/[^\d+]/g, '')}`
+  const location = [settings.store_address, settings.store_city || 'Tunis', 'Tunisie']
+    .filter(Boolean)
+    .join(', ')
+
   return (
     <div className="pt-[72px] md:pt-[80px]">
       <section className="border-b border-[#D9D6D1]">
@@ -13,7 +23,7 @@ export default function Contact() {
             PARLONS.
           </h1>
           <p className="mt-6 text-[15px] text-[#666] max-w-lg leading-relaxed">
-            Une question sur une commande, un produit ou la marque ? L'équipe ZED est à votre écoute.
+            Une question sur une commande, un produit ou la marque ? L'équipe {storeName} est à votre écoute.
           </p>
         </div>
       </section>
@@ -27,21 +37,21 @@ export default function Contact() {
                 <Mail size={18} strokeWidth={1.3} className="text-ink mt-0.5 shrink-0" />
                 <div>
                   <p className="text-[13px] font-medium text-ink mb-1">E-mail</p>
-                  <a href="mailto:contact@zed.tn" className="text-[14px] text-[#666] hover:text-ink transition-colors">contact@zed.tn</a>
+                  <a href={`mailto:${storeEmail}`} className="text-[14px] text-[#666] hover:text-ink transition-colors">{storeEmail}</a>
                 </div>
               </li>
               <li className="flex gap-4">
                 <Phone size={18} strokeWidth={1.3} className="text-ink mt-0.5 shrink-0" />
                 <div>
                   <p className="text-[13px] font-medium text-ink mb-1">Téléphone</p>
-                  <a href="tel:+21600000000" className="text-[14px] text-[#666] hover:text-ink transition-colors">+216 00 000 000</a>
+                  <a href={telHref} className="text-[14px] text-[#666] hover:text-ink transition-colors">{storePhone}</a>
                 </div>
               </li>
               <li className="flex gap-4">
                 <MapPin size={18} strokeWidth={1.3} className="text-ink mt-0.5 shrink-0" />
                 <div>
                   <p className="text-[13px] font-medium text-ink mb-1">Localisation</p>
-                  <p className="text-[14px] text-[#666]">Tunis, Tunisie</p>
+                  <p className="text-[14px] text-[#666]">{location}</p>
                 </div>
               </li>
               <li className="flex gap-4">
@@ -75,7 +85,7 @@ export default function Contact() {
                 const name = data.get('name')
                 const email = data.get('email')
                 const message = data.get('message')
-                window.location.href = `mailto:contact@zed.tn?subject=${encodeURIComponent(`Message de ${name} - ZED`)}&body=${encodeURIComponent(`${message}\n\n- ${name} (${email})`)}`
+                window.location.href = `mailto:${storeEmail}?subject=${encodeURIComponent(`Message de ${name} - ${storeName}`)}&body=${encodeURIComponent(`${message}\n\n- ${name} (${email})`)}`
               }}
               className="space-y-6"
             >

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import BrandMark from './BrandMark'
 import Newsletter from './Newsletter'
+import { useStoreSettings } from '../context/storeSettings'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -37,6 +38,20 @@ const BRAND_LINKS = [
 ]
 
 export default function Footer() {
+  const { settings } = useStoreSettings()
+  const storeName = settings.store_name || 'ZED'
+  const storeEmail = settings.store_email || 'contact@zed.tn'
+  const storePhone = settings.store_phone || '+216 00 000 000'
+  const telHref = `tel:${storePhone.replace(/[^\d+]/g, '')}`
+  const location = [settings.store_address, settings.store_city || 'Tunis', 'Tunisie']
+    .filter(Boolean)
+    .join(', ')
+  const socials = [
+    { label: 'Instagram', url: settings.instagram_url, Icon: InstagramIcon },
+    { label: 'Facebook', url: settings.facebook_url, Icon: FacebookIcon },
+    { label: 'TikTok', url: settings.tiktok_url, text: 'TikTok' },
+  ].filter((s) => s.url)
+
   return (
     <footer className="bg-ink text-paper">
       {/* Newsletter band */}
@@ -67,33 +82,18 @@ export default function Footer() {
             Marque tunisienne de vêtements pour homme. Des pièces minimalistes, conçues pour durer et affirmer votre identité.
           </p>
           <div className="mt-8 flex items-center gap-4">
-            <a
-              href="https://www.instagram.com/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram ZED"
-              className="w-10 h-10 border border-[#3A3A3A] flex items-center justify-center text-[#A8A8A8] hover:text-paper hover:border-[#777] transition-colors"
-            >
-              <InstagramIcon size={18} />
-            </a>
-            <a
-              href="https://www.facebook.com/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Facebook ZED"
-              className="w-10 h-10 border border-[#3A3A3A] flex items-center justify-center text-[#A8A8A8] hover:text-paper hover:border-[#777] transition-colors"
-            >
-              <FacebookIcon size={18} />
-            </a>
-            <a
-              href="https://www.tiktok.com/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="TikTok ZED"
-              className="w-10 h-10 border border-[#3A3A3A] flex items-center justify-center text-[#A8A8A8] hover:text-paper hover:border-[#777] transition-colors text-[10px] font-semibold tracking-wider"
-            >
-              TikTok
-            </a>
+            {socials.map(({ label, url, Icon, text }) => (
+              <a
+                key={label}
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${label} ${storeName}`}
+                className="w-10 h-10 border border-[#3A3A3A] flex items-center justify-center text-[#A8A8A8] hover:text-paper hover:border-[#777] transition-colors text-[10px] font-semibold tracking-wider"
+              >
+                {Icon ? <Icon size={18} /> : text}
+              </a>
+            ))}
           </div>
         </div>
 
@@ -127,18 +127,18 @@ export default function Footer() {
           <p className="label-caps text-[#9A9690] mb-5">Contact</p>
           <ul className="space-y-3 text-[14px] text-[#B8B8B8]">
             <li>
-              <a href="mailto:contact@zed.tn" className="hover:text-paper transition-colors inline-flex items-center gap-2">
-                contact@zed.tn
+              <a href={`mailto:${storeEmail}`} className="hover:text-paper transition-colors inline-flex items-center gap-2">
+                {storeEmail}
                 <ArrowUpRight size={14} className="opacity-60" />
               </a>
             </li>
             <li>
-              <a href="tel:+21600000000" className="hover:text-paper transition-colors">
-                +216 00 000 000
+              <a href={telHref} className="hover:text-paper transition-colors">
+                {storePhone}
               </a>
             </li>
             <li className="pt-2 text-[#888] leading-relaxed">
-              Tunis, Tunisie
+              {location}
               <br />
               <span className="text-[#9A9690]">Livraison sur toute la Tunisie</span>
             </li>
@@ -156,7 +156,7 @@ export default function Footer() {
       <div className="border-t border-[#2A2A2A]">
         <div className="container-zed py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="text-[12px] text-[#9A9690]">
-            © {CURRENT_YEAR} ZED. Tous droits réservés.
+            © {CURRENT_YEAR} {storeName}. Tous droits réservés.
           </p>
           <p className="text-[11px] tracking-[0.14em] uppercase text-[#9A9690]">
             Tunisian Streetwear — Built for Identity

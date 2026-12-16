@@ -1,0 +1,15 @@
+warning: in the working copy of 'src/App.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/BrandMark.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/Footer.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/Admin.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/Contact.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/services/admin.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/services/settings.js', LF will be replaced by CRLF the next time Git touches it
+ src/App.jsx                  | 53 [32m++++++++++++++++++[m[31m-----------------[m
+ src/components/BrandMark.jsx |  8 [32m++++[m[31m--[m
+ src/components/Footer.jsx    | 66 [32m++++++++++++++++++++++[m[31m----------------------[m
+ src/pages/Admin.jsx          |  3 [32m++[m
+ src/pages/Contact.jsx        | 20 [32m++++++++++[m[31m----[m
+ src/services/admin.js        | 16 [32m++[m[31m---------[m
+ src/services/settings.js     | 51 [32m++++++++++++++++++++++++++++[m[31m------[m
+ 7 files changed, 129 insertions(+), 88 deletions(-)

@@ -4,6 +4,7 @@ import {
   Plus, Pencil, Trash2, Search, X, Save, ImagePlus, Settings, LayoutDashboard, Boxes
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { useStoreSettings } from '../context/storeSettings'
 import { formatPrice, slugify } from '../lib/utils'
 import {
   fetchAdminOverview, fetchAdminOrders, fetchAdminProducts, updateOrderStatus,
@@ -56,6 +57,7 @@ const emptyProduct = () => ({
 
 export default function Admin() {
   const { user, isAdmin, loading, isSupabaseConfigured, signIn, signOut } = useAuth()
+  const { refresh: refreshPublicSettings } = useStoreSettings()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [authError, setAuthError] = useState('')
@@ -256,6 +258,7 @@ export default function Admin() {
     setSettingsMsg('')
     try {
       await saveStoreSettings(settings)
+      await refreshPublicSettings().catch(() => {})
       setSettingsMsg('Paramètres enregistrés.')
     } catch (err) {
       setSettingsMsg(err.message || 'Erreur lors de la sauvegarde.')
