@@ -104,7 +104,7 @@ export default function Checkout() {
       })
 
       clear()
-      navigate('/order-confirmation', {
+      navigate(`/order-confirmation?ref=${encodeURIComponent(result.order.reference)}`, {
         replace: true,
         state: { order: result.order, persisted: result.persisted },
       })

@@ -71,6 +71,7 @@ export default function Shop() {
     const next = new URLSearchParams(searchParams)
     if (c === 'Tous') next.delete('category')
     else next.set('category', c)
+    next.delete('filter')
     setSearchParams(next, { replace: true })
   }
 

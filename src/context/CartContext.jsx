@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useReducer } from 'react'
+import { isSupabaseConfigured } from '../lib/supabase'
 
 const CartContext = createContext(null)
 const STORAGE_KEY = 'zed_cart_v1'
@@ -7,6 +8,7 @@ function sanitizeCart(value) {
   if (!Array.isArray(value)) return []
   return value.reduce((acc, item) => {
     if (!item || typeof item.key !== 'string' || !item.productId || !item.color || !item.size) return acc
+    if (isSupabaseConfigured && item.variantId && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(item.variantId)) return acc
     const price = Number(item.price)
     const parsedMaxStock = Number(item.maxStock)
     if (!Number.isFinite(price) || price < 0) return acc

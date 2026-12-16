@@ -54,6 +54,7 @@ export default function ProductDetails() {
   }, [product, selectedColor, selectedSize])
 
   const maxStock = selectedVariant ? Number(selectedVariant.stock) || 0 : null
+  const safeQty = maxStock != null && maxStock > 0 ? Math.min(qty, maxStock) : qty
   const isOutOfStock = product ? getProductTotalStock(product) <= 0 : false
 
   const sizeAvailability = useMemo(() => {
@@ -72,7 +73,7 @@ export default function ProductDetails() {
     if (!selectedColor) { setError('Veuillez sélectionner une couleur.'); return }
     if (!selectedSize) { setError('Veuillez sélectionner une taille.'); return }
     if (!selectedVariant || maxStock <= 0) { setError('Cette combinaison est indisponible.'); return }
-    if (qty > maxStock) { setError('Quantité supérieure au stock disponible.'); return }
+    if (safeQty > maxStock) { setError('Quantité supérieure au stock disponible.'); return }
 
     addItem({
       key: `${product.id}__${selectedColor}__${selectedSize}`,
@@ -83,7 +84,7 @@ export default function ProductDetails() {
       price: selectedVariant.price ?? product.base_price,
       color: selectedColor,
       size: selectedSize,
-      quantity: qty,
+      quantity: safeQty,
       maxStock,
       image: product.images?.[0]?.url || '',
       category: product.category,
@@ -218,11 +219,11 @@ export default function ProductDetails() {
             <div>
               <p className="field-label">Quantité</p>
               <div className="inline-flex items-center border border-[#D0CCC7]">
-                <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="w-11 h-11 flex items-center justify-center text-ink hover:bg-[#ECEAE6] transition-colors" aria-label="Diminuer la quantité">
+                <button onClick={() => setQty((q) => Math.max(1, Math.min(q, maxStock ?? q) - 1))} className="w-11 h-11 flex items-center justify-center text-ink hover:bg-[#ECEAE6] transition-colors" aria-label="Diminuer la quantité">
                   <Minus size={14} />
                 </button>
-                <span className="w-12 text-center text-[14px] text-ink tabular-nums">{qty}</span>
-                <button onClick={() => setQty((q) => (maxStock ? Math.min(maxStock, q + 1) : q + 1))} className="w-11 h-11 flex items-center justify-center text-ink hover:bg-[#ECEAE6] transition-colors" aria-label="Augmenter la quantité" disabled={maxStock !== null && qty >= maxStock}>
+                <span className="w-12 text-center text-[14px] text-ink tabular-nums">{safeQty}</span>
+                <button onClick={() => setQty((q) => (maxStock ? Math.min(maxStock, Math.min(q, maxStock) + 1) : q + 1))} className="w-11 h-11 flex items-center justify-center text-ink hover:bg-[#ECEAE6] transition-colors" aria-label="Augmenter la quantité" disabled={maxStock !== null && safeQty >= maxStock}>
                   <Plus size={14} />
                 </button>
               </div>

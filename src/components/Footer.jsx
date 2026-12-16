@@ -90,15 +90,15 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="TikTok ZED"
-              className="w-10 h-10 border border-[#3A3A3A] flex items-center justify-center text-[#A8A8A8] hover:text-paper hover:border-[#777] transition-colors text-[11px] font-semibold tracking-wider"
+              className="w-10 h-10 border border-[#3A3A3A] flex items-center justify-center text-[#A8A8A8] hover:text-paper hover:border-[#777] transition-colors text-[10px] font-semibold tracking-wider"
             >
-              TT
+              TikTok
             </a>
           </div>
         </div>
 
         <div className="md:col-span-3 lg:col-span-2">
-          <p className="label-caps text-[#777] mb-5">Boutique</p>
+          <p className="label-caps text-[#9A9690] mb-5">Boutique</p>
           <ul className="space-y-3">
             {SHOP_LINKS.map((l) => (
               <li key={l.label}>
@@ -111,7 +111,7 @@ export default function Footer() {
         </div>
 
         <div className="md:col-span-2 lg:col-span-2">
-          <p className="label-caps text-[#777] mb-5">La marque</p>
+          <p className="label-caps text-[#9A9690] mb-5">La marque</p>
           <ul className="space-y-3">
             {BRAND_LINKS.map((l) => (
               <li key={l.label}>
@@ -124,7 +124,7 @@ export default function Footer() {
         </div>
 
         <div className="md:col-span-2 lg:col-span-3">
-          <p className="label-caps text-[#777] mb-5">Contact</p>
+          <p className="label-caps text-[#9A9690] mb-5">Contact</p>
           <ul className="space-y-3 text-[14px] text-[#B8B8B8]">
             <li>
               <a href="mailto:contact@zed.tn" className="hover:text-paper transition-colors inline-flex items-center gap-2">
@@ -140,11 +140,11 @@ export default function Footer() {
             <li className="pt-2 text-[#888] leading-relaxed">
               Tunis, Tunisie
               <br />
-              <span className="text-[#777]">Livraison sur toute la Tunisie</span>
+              <span className="text-[#9A9690]">Livraison sur toute la Tunisie</span>
             </li>
           </ul>
           <div className="mt-8 pt-6 border-t border-[#2A2A2A]">
-            <p className="text-[10px] tracking-[0.16em] uppercase text-[#777]">
+            <p className="text-[10px] tracking-[0.16em] uppercase text-[#9A9690]">
               Paiement à la livraison
             </p>
             <p className="text-[13px] text-[#A8A8A8] mt-1">Cash on Delivery — Tunisie</p>
@@ -155,10 +155,10 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-[#2A2A2A]">
         <div className="container-zed py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-[12px] text-[#777]">
+          <p className="text-[12px] text-[#9A9690]">
             © {CURRENT_YEAR} ZED. Tous droits réservés.
           </p>
-          <p className="text-[11px] tracking-[0.14em] uppercase text-[#666]">
+          <p className="text-[11px] tracking-[0.14em] uppercase text-[#9A9690]">
             Tunisian Streetwear — Built for Identity
           </p>
         </div>

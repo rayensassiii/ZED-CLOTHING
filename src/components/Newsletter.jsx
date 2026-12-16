@@ -36,7 +36,7 @@ export default function Newsletter({ tone = 'light' }) {
 
   const isDark = tone === 'dark'
   const inputClass = isDark
-    ? 'field-input !border-[#444] !text-paper placeholder:!text-[#777] focus:!border-paper'
+    ? 'field-input !border-[#444] !text-paper placeholder:!text-[#9A9690] focus:!border-paper'
     : 'field-input'
   const btnClass = isDark
     ? 'btn-outline !border-paper !text-paper hover:!bg-paper hover:!text-ink'
@@ -78,7 +78,7 @@ export default function Newsletter({ tone = 'light' }) {
           {message}
         </p>
       )}
-      <p className={`mt-4 text-[11px] leading-relaxed ${isDark ? 'text-[#777]' : 'text-stone'}`}>
+      <p className={`mt-4 text-[11px] leading-relaxed ${isDark ? 'text-[#9A9690]' : 'text-stone'}`}>
         Pas de spam. Juste l'essentiel. (Inscription enregistrée localement en phase de développement.)
       </p>
     </div>
