@@ -1,10 +1,14 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import fallbackImage from '../assets/hero.png'
 
 const IMAGE =
-  'https://images.unsplash.com/photo-1520975958225-5f5f6f6f3f63?q=80&w=1600&auto=format&fit=crop'
+  'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1400&auto=format&fit=crop'
 
 export default function About() {
+  const [imageSrc, setImageSrc] = useState(IMAGE)
+
   return (
     <div className="pt-[72px] md:pt-[80px]">
       <section className="border-b border-[#D9D6D1]">
@@ -24,9 +28,11 @@ export default function About() {
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[560px] border-b border-[#D9D6D1]">
         <div className="relative min-h-[420px] bg-[#D8D5D0] overflow-hidden">
           <img
-            src={IMAGE}
-            alt="Portrait masculin streetwear en noir et blanc (photo placeholder)"
+            src={imageSrc}
+            alt="Silhouette masculine en noir et blanc — style éditorial (photo placeholder)"
             className="absolute inset-0 w-full h-full object-cover grayscale"
+            loading="lazy"
+            onError={() => setImageSrc(fallbackImage)}
           />
         </div>
         <div className="flex items-center px-6 sm:px-10 md:px-16 lg:px-20 py-16 md:py-24">
